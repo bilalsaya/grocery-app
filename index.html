@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Grocery</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  /* Light pharmacy palette */
+  --bg:#f0f4f8;
+  --bg2:#ffffff;
+  --bg3:#f5f7fa;
+  --bg4:#edf0f5;
+  --border:rgba(0,0,0,0.07);
+  --border2:rgba(0,0,0,0.13);
+  --text:#1a2332;
+  --text2:#556070;
+  --text3:#8a96a3;
+  --text4:#c4cdd6;
+  /* Accent pills — pharmacy dashboard colors */
+  --teal:#2bb5a0;
+  --teal-bg:#e6f7f5;
+  --pink:#e8748a;
+  --pink-bg:#fceef1;
+  --sage:#85c17e;
+  --sage-bg:#eef7ed;
+  --lavender:#a48fd8;
+  --lavender-bg:#f2eefa;
+  --amber:#f0a050;
+  --amber-bg:#fef4e8;
+  --blue:#4a90d9;
+  --blue-bg:#eaf3fc;
+  /* Main action color */
+  --accent:#1e5f74;
+  --accent2:#164d5e;
+  --accent-bg:#e8f2f5;
+  --green:#3db87a;
+  --green-bg:#e8f8f0;
+  --red:#e05568;
+  --red-bg:#fdeef0;
+  --h:'Plus Jakarta Sans',sans-serif;
+  --b:'Outfit',sans-serif;
+  --r:16px;--rs:10px;
+  --sb:220px;--tb:64px;--bn:66px;
+  --shadow:0 2px 12px rgba(0,0,0,0.06);
+  --shadow2:0 4px 20px rgba(0,0,0,0.09);
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--b);}html{min-height:100%;}
+body{overflow-x:hidden;max-width:100vw;}
+*{max-width:100%;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px;}
+
+/* ══ SIDEBAR desktop ══ */
+.sb{
+  position:fixed;left:0;top:0;height:100vh;width:var(--sb);
+  background:var(--bg2);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;padding:0;z-index:200;
+  box-shadow:var(--shadow);
+}
+.sb-brand{display:flex;align-items:center;gap:10px;padding:20px 20px 16px;border-bottom:1px solid var(--border);}
+.sb-brand-icon{width:34px;height:34px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.sb-brand-name{font-family:var(--h);font-size:17px;font-weight:800;color:var(--text);letter-spacing:-0.3px;}
+.sb-section-label{font-family:var(--b);font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);padding:16px 20px 8px;}
+.sb-item{display:flex;align-items:center;gap:10px;padding:9px 14px 9px 20px;margin:1px 8px;border-radius:var(--rs);border:none;background:transparent;cursor:pointer;color:var(--text2);transition:all .16s;text-align:left;width:calc(100% - 16px);}
+.sb-item svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+.sb-item-label{font-family:var(--b);font-size:15px;font-weight:500;white-space:nowrap;}
+.sb-item:hover{background:var(--bg3);color:var(--text);}
+.sb-item.on{background:var(--accent);color:#fff;}
+.sb-item.on svg{stroke:#fff;}
+.sb-gap{flex:1;}
+.sb-bottom{padding:12px 12px calc(12px + env(safe-area-inset-bottom));}
+.sb-export-btn{width:100%;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:var(--rs);border:1.5px solid var(--border);background:transparent;cursor:pointer;color:var(--text2);font-family:var(--b);font-size:14px;font-weight:500;transition:all .15s;}
+.sb-export-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;flex-shrink:0;}
+.sb-export-btn:hover{background:var(--bg3);border-color:var(--border2);}
+
+/* ══ TOPBAR ══ */
+.tb{
+  position:fixed;top:0;left:var(--sb);right:0;height:var(--tb);
+  background:var(--bg2);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 20px;gap:12px;z-index:100;
+  box-shadow:0 1px 0 var(--border);
+}
+.tb-welcome{font-family:var(--h);font-size:20px;font-weight:700;color:var(--text);letter-spacing:-0.3px;white-space:nowrap;flex-shrink:0;}
+.tb-search{
+  flex:1;max-width:340px;margin-left:8px;
+  background:var(--bg3);border:1.5px solid var(--border);
+  border-radius:99px;display:flex;align-items:center;padding:0 14px;gap:8px;
+}
+.tb-search input{background:transparent;border:none;outline:none;font-family:var(--b);font-size:15px;color:var(--text);width:100%;padding:9px 0;min-width:0;}
+.tb-search input::placeholder{color:var(--text3);}
+.tb-search svg{width:14px;height:14px;stroke:var(--text3);fill:none;stroke-width:2;stroke-linecap:round;flex-shrink:0;}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.tb-btn{font-family:var(--h);font-size:15px;font-weight:700;padding:9px 18px;border-radius:99px;border:none;background:var(--accent);color:#fff;cursor:pointer;white-space:nowrap;}
+.tb-btn:active{background:var(--accent2);}
+.tb-icon-btn{width:36px;height:36px;border-radius:50%;background:var(--bg3);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;color:var(--text2);font-size:14px;}
+#file-import{display:none;}
+
+/* ══ BOTTOM NAV mobile ══ */
+.bn{
+  display:none;position:fixed;bottom:0;left:0;right:0;height:var(--bn);
+  background:var(--bg2);border-top:1px solid var(--border);
+  z-index:200;justify-content:space-around;align-items:center;
+  padding:0 4px;padding-bottom:env(safe-area-inset-bottom);
+  box-shadow:0 -2px 12px rgba(0,0,0,0.06);
+}
+.bn-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:transparent;cursor:pointer;color:var(--text3);transition:color .15s;padding:6px 2px;min-height:44px;min-width:0;}
+.bn-item svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;flex-shrink:0;}
+.bn-item span{font-family:var(--b);font-size:9px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;white-space:nowrap;}
+.bn-item.on{color:var(--accent);}
+
+/* ══ FAB ══ */
+.fab{display:none;position:fixed;right:16px;bottom:calc(var(--bn) + 14px);width:50px;height:50px;border-radius:50%;background:var(--accent);color:#fff;border:none;font-size:22px;cursor:pointer;align-items:center;justify-content:center;z-index:190;box-shadow:0 4px 16px rgba(30,95,116,0.35);padding-bottom:2px;}
+.fab:active{transform:scale(0.94);}
+
+/* ══ MAIN ══ */
+.main{margin-left:var(--sb);padding-top:var(--tb);min-height:100vh;width:calc(100% - var(--sb));overflow-x:hidden;}
+.content{padding:20px;box-sizing:border-box;width:100%;overflow-x:hidden;}
+
+/* ══ STAT CARDS — pharmacy style colored pills ══ */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+.sc{border-radius:var(--r);padding:18px 16px;overflow:hidden;position:relative;box-shadow:var(--shadow);}
+.sc-icon{font-size:20px;margin-bottom:10px;display:block;}
+.sc-lbl{font-family:var(--b);font-size:12px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px;}
+.sc-val{font-family:var(--h);font-size:32px;font-weight:800;line-height:1;letter-spacing:-0.5px;}
+.sc-sub{font-family:var(--b);font-size:12px;margin-top:6px;font-weight:500;}
+.sc-sub b{font-weight:700;}
+/* colored variants */
+.sc-teal{background:var(--teal-bg);}.sc-teal .sc-lbl{color:var(--teal);}.sc-teal .sc-val{color:var(--text);}.sc-teal .sc-sub{color:var(--teal);}
+.sc-pink{background:var(--pink-bg);}.sc-pink .sc-lbl{color:var(--pink);}.sc-pink .sc-val{color:var(--text);}.sc-pink .sc-sub{color:var(--pink);}
+.sc-sage{background:var(--sage-bg);}.sc-sage .sc-lbl{color:#5a9a55;}.sc-sage .sc-val{color:var(--text);}.sc-sage .sc-sub{color:#5a9a55;}
+.sc-lav{background:var(--lavender-bg);}.sc-lav .sc-lbl{color:var(--lavender);}.sc-lav .sc-val{color:var(--text);}.sc-lav .sc-sub{color:var(--lavender);}
+
+/* ══ PANEL ══ */
+.panel{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;width:100%;box-shadow:var(--shadow);}
+.ph{padding:14px 18px;border-bottom:1px solid var(--border);}
+.ph-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;}
+.ph-top:last-child{margin-bottom:0;}
+.pt{font-family:var(--h);font-size:17px;font-weight:700;color:var(--text);letter-spacing:-0.2px;white-space:nowrap;}
+.chips{display:flex;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px;width:100%;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{font-family:var(--b);font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:5px 14px;border-radius:99px;border:1.5px solid var(--border);background:transparent;color:var(--text3);cursor:pointer;white-space:nowrap;flex-shrink:0;min-height:30px;transition:all .14s;}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+.chip:hover:not(.on){background:var(--bg3);border-color:var(--border2);}
+
+/* ══ CATEGORY SECTION ══ */
+.cs{padding:12px 18px 0;}
+.ch{display:flex;align-items:center;gap:7px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);overflow:hidden;}
+.cat-badge{font-family:var(--b);font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;white-space:nowrap;flex-shrink:0;}
+.cc{font-family:var(--b);font-size:12px;color:var(--text3);flex-shrink:0;}
+.csub{margin-left:auto;font-family:var(--h);font-size:15px;font-weight:700;color:var(--accent);white-space:nowrap;flex-shrink:0;}
+
+/* ══ ITEM ROW ══ */
+.ir{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--border);cursor:pointer;border-radius:8px;min-height:52px;width:100%;overflow:hidden;transition:background .12s;}
+.ir:last-child{border-bottom:none;margin-bottom:12px;}
+.ir:hover{background:var(--bg3);}
+.ir:active{background:var(--bg4);}
+.ir.chk{opacity:0.42;}
+.ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--border2);background:transparent;display:flex;align-items:center;justify-content:center;font-size:9px;color:transparent;flex-shrink:0;cursor:pointer;transition:all .16s;}
+.ir.chk .ck{background:var(--green);border-color:var(--green);color:#fff;}
+.ie{width:32px;height:32px;border-radius:8px;flex-shrink:0;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;overflow:hidden;}
+.ie img{width:100%;height:100%;object-fit:cover;}
+.inc{flex:1;min-width:0;overflow:hidden;}
+.in{font-family:var(--b);font-size:15px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;}
+.ir.chk .in{text-decoration:line-through;color:var(--text3);}
+.im{font-family:var(--b);font-size:13px;color:var(--text3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%;}
+.ipc{text-align:right;flex-shrink:0;}
+.ip-val{font-family:var(--h);font-size:15px;font-weight:700;color:var(--text);white-space:nowrap;}
+.ir.chk .ip-val{color:var(--text3);}
+.iup{font-family:var(--b);font-size:11px;color:var(--text3);white-space:nowrap;}
+.iacts{display:flex;gap:2px;flex-shrink:0;}
+.ib{width:30px;height:30px;border-radius:8px;border:none;background:transparent;color:var(--text3);font-size:13px;cursor:pointer;transition:all .12s;display:flex;align-items:center;justify-content:center;text-decoration:none;flex-shrink:0;}
+.ib:hover,.ib:active{background:var(--bg3);color:var(--text);}
+.ib.del:hover,.ib.del:active{background:var(--red-bg);color:var(--red);}
+.ib.edit:hover,.ib.edit:active{background:var(--blue-bg);color:var(--blue);}
+
+/* ══ EMPTY ══ */
+.empty{padding:48px 20px;text-align:center;}
+.empty-ico{font-size:36px;margin-bottom:12px;opacity:0.3;}
+.empty-t{font-family:var(--h);font-size:18px;font-weight:700;color:var(--text2);margin-bottom:6px;}
+.empty-s{font-family:var(--b);font-size:14px;color:var(--text3);line-height:1.6;}
+
+/* ══ SUMMARY STRIP (mobile only) ══ */
+.ms{background:var(--accent);border-radius:var(--r);padding:14px 16px;margin-bottom:14px;box-shadow:0 4px 16px rgba(30,95,116,0.25);}
+.ms-row{display:flex;justify-content:space-between;align-items:center;}
+.ms-amt{font-family:var(--h);font-size:28px;font-weight:800;color:#fff;letter-spacing:-1px;}
+.ms-cur{font-size:15px;font-weight:400;color:rgba(255,255,255,0.7);margin-right:2px;}
+.ms-right{text-align:right;}
+.ms-pct{font-family:var(--h);font-size:13px;font-weight:700;color:rgba(255,255,255,0.9);}
+.ms-rem{font-family:var(--b);font-size:10px;color:rgba(255,255,255,0.65);margin-top:2px;}
+.ms-pt{height:3px;background:rgba(255,255,255,0.25);border-radius:99px;overflow:hidden;margin-top:10px;}
+.ms-pf{height:100%;background:#fff;border-radius:99px;transition:width .4s ease;}
+
+/* ══ CAT BREAKDOWN ══ */
+.cb{padding:14px 18px;}
+.cb-row{display:flex;align-items:center;gap:8px;margin-bottom:9px;overflow:hidden;}
+.cb-n{font-family:var(--b);font-size:13px;color:var(--text2);width:74px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;}
+.cb-bw{flex:1;height:6px;background:var(--bg3);border-radius:99px;overflow:hidden;min-width:0;}
+.cb-bar{height:100%;border-radius:99px;}
+.cb-v{font-family:var(--h);font-size:14px;font-weight:700;color:var(--text);width:58px;text-align:right;flex-shrink:0;white-space:nowrap;}
+
+/* ══ SAVED LISTS ══ */
+.svc{margin:0 14px 10px;padding:14px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);}
+.sv-n{font-family:var(--h);font-size:15px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.sv-m{font-family:var(--b);font-size:12px;color:var(--text3);margin-bottom:8px;}
+.sv-tags{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:10px;}
+.sv-tag{font-family:var(--b);font-size:11px;padding:2px 8px;border-radius:99px;background:var(--bg4);color:var(--text2);border:1px solid var(--border);}
+.sv-acts{display:flex;gap:5px;flex-wrap:wrap;}
+.bxs{font-family:var(--b);font-size:13px;font-weight:600;padding:7px 12px;border-radius:var(--rs);border:1.5px solid var(--border);background:var(--bg2);color:var(--text2);cursor:pointer;transition:all .12s;flex:1;text-align:center;min-height:36px;}
+.bxs:hover{background:var(--bg3);border-color:var(--border2);}
+.bxs.gold{border-color:rgba(30,95,116,0.3);color:var(--accent);background:var(--accent-bg);}
+.bxs.danger:hover{background:var(--red-bg);color:var(--red);border-color:var(--red);}
+
+/* ══ BOTTOM ACTION BUTTONS ══ */
+.trip-reset{width:100%;margin-top:8px;font-family:var(--h);font-size:13px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:11px;border-radius:var(--rs);border:1.5px solid rgba(224,85,104,0.3);background:var(--red-bg);color:var(--red);cursor:pointer;}
+.data-bar{display:flex;gap:6px;margin-top:8px;}
+.data-btn{flex:1;font-family:var(--b);font-size:13px;font-weight:600;letter-spacing:0.04em;text-transform:uppercase;padding:10px 8px;border-radius:var(--rs);border:1.5px solid var(--border);background:var(--bg2);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;min-height:42px;box-shadow:var(--shadow);}
+.data-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;flex-shrink:0;}
+.data-btn.export{border-color:rgba(61,184,122,0.3);color:var(--green);background:var(--green-bg);}
+.data-btn.imp{border-color:rgba(30,95,116,0.25);color:var(--accent);background:var(--accent-bg);}
+
+/* ══ WHATSAPP ══ */
+.wa-panel{background:var(--bg2);border:1px solid rgba(37,211,102,0.25);border-radius:var(--r);overflow:hidden;margin-bottom:14px;width:100%;box-shadow:var(--shadow);}
+.wa-ph{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.wa-icon{width:28px;height:28px;background:#25d366;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.wa-title{font-family:var(--h);font-size:16px;font-weight:700;color:var(--text);}
+.wa-body{padding:14px 18px;}
+.wa-textarea{width:100%;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--rs);color:var(--text);font-family:var(--b);font-size:15px;padding:12px 14px;resize:none;outline:none;min-height:90px;line-height:1.5;}
+.wa-textarea:focus{border-color:rgba(37,211,102,0.5);}
+.wa-textarea::placeholder{color:var(--text3);}
+.wa-btn{margin-top:8px;width:100%;font-family:var(--h);font-size:14px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:12px;border-radius:var(--rs);border:none;background:#25d366;color:#fff;cursor:pointer;}
+.wa-results{margin-top:10px;display:flex;flex-direction:column;gap:5px;}
+.wa-item{display:flex;align-items:center;gap:8px;padding:9px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);overflow:hidden;}
+.wa-item-check{width:18px;height:18px;border-radius:4px;accent-color:var(--green);cursor:pointer;flex-shrink:0;}
+.wa-item-name{font-family:var(--b);font-size:15px;color:var(--text);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.wa-confirm{margin-top:10px;width:100%;font-family:var(--h);font-size:14px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;padding:12px;border-radius:var(--rs);border:none;background:var(--accent);color:#fff;cursor:pointer;}
+
+/* ══ QUICK ADD CATALOGUE ══ */
+.qa-cat-section{padding:10px 18px 0;}
+.qa-cat-hdr{display:flex;align-items:center;gap:7px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);overflow:hidden;}
+.qa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:0 18px 12px;width:100%;box-sizing:border-box;}
+.qa-tile{background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--rs);padding:14px 12px;text-align:center;position:relative;overflow:hidden;transition:all .14s;box-sizing:border-box;min-width:0;}
+.qa-tile .qa-emoji{font-size:20px;margin-bottom:5px;}
+.qa-tile .qa-name{font-family:var(--b);font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.qa-tile .qa-meta{font-family:var(--b);font-size:12px;color:var(--text3);margin-top:2px;}
+.qa-tile .qa-in-list{font-size:9px;color:var(--green);margin-top:3px;font-family:var(--b);font-weight:600;}
+/* Tile action buttons — shown below tile in normal mode */
+.qa-tile-actions{display:flex;gap:4px;margin-top:8px;}
+.qa-tile-btn{flex:1;font-family:var(--b);font-size:12px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;padding:5px 6px;border-radius:6px;border:1.5px solid var(--border);background:var(--bg2);color:var(--text3);cursor:pointer;transition:all .13s;text-align:center;white-space:nowrap;}
+.qa-tile-btn.add{border-color:rgba(30,95,116,0.3);color:var(--accent);background:var(--accent-bg);}
+.qa-tile-btn.add:hover,.qa-tile-btn.add:active{background:var(--accent);color:#fff;border-color:var(--accent);}
+.qa-tile-btn.remove{border-color:rgba(224,85,104,0.25);color:var(--red);background:var(--red-bg);}
+.qa-tile-btn.remove:hover,.qa-tile-btn.remove:active{background:var(--red);color:#fff;border-color:var(--red);}
+.qa-tile-btn:disabled{opacity:0.4;cursor:default;}
+.qa-tile.in-list{border-color:rgba(61,184,122,0.3);background:var(--green-bg);}
+.qa-empty{padding:32px 16px;text-align:center;color:var(--text3);font-family:var(--b);font-size:14px;line-height:1.6;}
+
+/* ══ MODAL bottom sheet ══ */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,0.4);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:500;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .18s;}
+.ov.open{opacity:1;pointer-events:all;}
+.modal{background:var(--bg2);border-radius:20px 20px 0 0;width:100%;max-width:520px;padding:20px 20px calc(20px + env(safe-area-inset-bottom));transform:translateY(20px);transition:transform .22s;max-height:92vh;overflow-y:auto;box-shadow:0 -8px 40px rgba(0,0,0,0.15);}
+.ov.open .modal{transform:translateY(0);}
+.modal::before{content:'';display:block;width:36px;height:4px;background:var(--border2);border-radius:99px;margin:0 auto 16px;}
+.modal-t{font-family:var(--h);font-size:20px;font-weight:800;color:var(--text);margin-bottom:16px;letter-spacing:-0.5px;}
+.fg{margin-bottom:12px;}
+.fl{font-family:var(--b);font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);display:block;margin-bottom:5px;}
+.fi{width:100%;font-family:var(--b);font-size:15px;padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--rs);background:var(--bg3);color:var(--text);outline:none;transition:border-color .18s;appearance:none;-webkit-appearance:none;min-height:46px;}
+.fi:focus{border-color:var(--accent);}
+.fi::placeholder{color:var(--text3);}
+.fr{display:grid;gap:10px;grid-template-columns:1fr 1fr;}
+/* Quick add toggle in modal */
+.qa-toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg3);border:1.5px solid var(--border);border-radius:var(--rs);margin-top:12px;cursor:pointer;}
+.qa-toggle-label{font-family:var(--b);font-size:15px;color:var(--text);}
+.qa-toggle-sub{font-family:var(--b);font-size:12px;color:var(--text3);margin-top:1px;}
+.qa-toggle-check{width:20px;height:20px;border-radius:5px;accent-color:var(--accent);}
+.macts{display:flex;gap:8px;margin-top:16px;}
+.m-cancel{font-family:var(--b);font-size:15px;font-weight:500;padding:13px 18px;border-radius:var(--rs);border:1.5px solid var(--border);background:transparent;color:var(--text3);cursor:pointer;}
+.m-save{flex:1;font-family:var(--h);font-size:14px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:13px 18px;border-radius:var(--rs);border:none;background:var(--accent);color:#fff;cursor:pointer;}
+
+/* ══ ITEM PAGE — steakshop editorial ══ */
+.ip-page{display:none;position:fixed;inset:0;background:var(--bg);z-index:400;overflow-y:auto;-webkit-overflow-scrolling:touch;}
+.ip-page.open{display:block;}
+.ip-inner{max-width:900px;margin:0 auto;padding:20px 18px calc(60px + env(safe-area-inset-bottom));}
+.ip-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;padding-bottom:14px;border-bottom:1px solid var(--border);}
+.ip-back{font-family:var(--b);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:6px;min-height:44px;transition:color .14s;}
+.ip-back:hover{color:var(--text);}
+.ip-brand{font-family:var(--h);font-size:16px;font-weight:800;color:var(--accent);}
+.ip-nav-r{display:flex;gap:16px;}
+.ip-nav-link{font-family:var(--b);font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);}
+.ip-products-hdr{font-family:var(--h);font-size:13px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--text3);margin-bottom:24px;}
+.ip-hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:48px;align-items:start;}
+.ip-img{aspect-ratio:1;border-radius:var(--r);background:var(--bg3);border:1px solid var(--border);overflow:hidden;position:relative;box-shadow:var(--shadow2);}
+.ip-img img{width:100%;height:100%;object-fit:cover;}
+.ip-img-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--bg3);}
+.ip-cat{font-family:var(--b);font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;}
+.ip-name{font-family:var(--h);font-size:36px;font-weight:800;color:var(--text);line-height:1.05;margin-bottom:4px;letter-spacing:-0.8px;}
+.ip-latin{font-family:var(--b);font-size:14px;font-style:italic;color:var(--text3);margin-bottom:16px;}
+.ip-divider{height:1px;background:var(--border);margin:16px 0;}
+.ip-price-block{margin:16px 0;}
+.ip-price-lbl{font-family:var(--b);font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+.ip-price{font-family:var(--h);font-size:26px;font-weight:700;color:var(--accent);}
+.ip-price-from{font-size:14px;color:var(--text3);font-weight:400;margin-right:4px;}
+.ip-price-unit{font-family:var(--b);font-size:13px;color:var(--text3);margin-left:6px;}
+.ip-specs{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:16px;}
+.ip-spec{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);padding:10px 12px;}
+.ip-spec-l{font-family:var(--b);font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--text3);margin-bottom:4px;}
+.ip-spec-v{font-family:var(--b);font-size:15px;font-weight:600;color:var(--text);}
+.ip-acts{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px;}
+.ip-btn{font-family:var(--h);font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:11px 16px;border-radius:var(--rs);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;min-height:44px;transition:all .16s;border:1.5px solid transparent;}
+.ip-btn-primary{background:var(--accent);color:#fff;}
+.ip-btn-primary:hover{background:var(--accent2);}
+.ip-btn-outline{border-color:var(--border2);background:transparent;color:var(--text2);}
+.ip-btn-outline:hover{background:var(--bg3);}
+.ip-btn-chk{border-color:var(--border);background:transparent;color:var(--text3);}
+.ip-btn-chk.on{border-color:var(--green);color:var(--green);background:var(--green-bg);}
+.ip-btn-edit{border-color:rgba(74,144,217,0.3);color:var(--blue);background:var(--blue-bg);}
+/* add to quick add button on item page */
+.ip-btn-qa{border-color:rgba(30,95,116,0.3);color:var(--accent);background:var(--accent-bg);}
+.ip-btn-qa.added{border-color:rgba(61,184,122,0.3);color:var(--green);background:var(--green-bg);}
+/* content sections */
+.ip-content-hdr{display:flex;align-items:center;gap:14px;margin:36px 0 16px;}
+.ip-content-line{flex:1;height:1px;background:var(--border);}
+.ip-content-lbl{font-family:var(--h);font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);white-space:nowrap;}
+.ip-sec{margin-bottom:36px;}
+.ai-block{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:28px;text-align:center;}
+.ai-dots{display:flex;justify-content:center;gap:5px;margin-bottom:9px;}
+.ai-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);animation:dp 1.2s ease-in-out infinite;}
+.ai-dot:nth-child(2){animation-delay:.2s;}.ai-dot:nth-child(3){animation-delay:.4s;}
+@keyframes dp{0%,100%{opacity:.2;transform:scale(.7);}50%{opacity:1;transform:scale(1);}}
+.ai-txt{font-family:var(--b);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);}
+.bg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.bc{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);padding:14px;transition:border-color .14s;box-shadow:var(--shadow);}
+.bc:hover{border-color:var(--border2);}
+.bc-num{font-family:var(--h);font-size:24px;font-weight:800;color:var(--text4);margin-bottom:6px;letter-spacing:-0.5px;}
+.bc-t{font-family:var(--b);font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.bc-d{font-family:var(--b);font-size:12px;color:var(--text3);line-height:1.55;}
+.uses-list{display:flex;flex-direction:column;gap:6px;}
+.use{display:flex;gap:12px;padding:11px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);box-shadow:var(--shadow);}
+.use-n{font-family:var(--h);font-size:20px;font-weight:800;color:var(--text4);min-width:24px;}
+.use-t{font-family:var(--b);font-size:15px;color:var(--text2);line-height:1.6;padding-top:2px;}
+.rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.rc{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);padding:16px;box-shadow:var(--shadow);}
+.rc-n{font-family:var(--h);font-size:17px;font-weight:700;color:var(--text);margin-bottom:4px;letter-spacing:-0.3px;}
+.rc-meta{display:flex;gap:10px;margin-bottom:10px;}
+.rc-tag{font-family:var(--b);font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3);}
+.rc-div{height:1px;background:var(--border);margin-bottom:10px;}
+.rc-steps{font-family:var(--b);font-size:13px;color:var(--text3);line-height:1.7;}
+.rc-link{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-family:var(--h);font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(30,95,116,0.25);padding-bottom:1px;}
+.rc-link:hover{border-color:var(--accent);}
+.sim-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;}
+.sim{background:var(--bg3);border:1px solid var(--border);border-radius:var(--rs);padding:13px;text-align:center;cursor:pointer;transition:border-color .14s;box-shadow:var(--shadow);}
+.sim:hover{border-color:var(--border2);}
+.sim-ico{font-size:24px;margin-bottom:7px;}
+.sim-n{font-family:var(--b);font-size:12px;color:var(--text2);line-height:1.4;}
+.ff{background:var(--teal-bg);border:1px solid rgba(43,181,160,0.2);border-radius:var(--rs);padding:16px 18px;}
+.ff-text{font-family:var(--b);font-size:15px;font-style:italic;color:var(--teal);line-height:1.7;}
+
+/* ══ TOAST ══ */
+#toast{position:fixed;bottom:calc(var(--bn) + 10px);left:50%;transform:translateX(-50%) translateY(80px);background:var(--text);color:var(--bg2);font-family:var(--b);font-size:14px;font-weight:600;padding:10px 20px;border-radius:99px;white-space:nowrap;transition:transform .28s cubic-bezier(.34,1.56,.64,1);z-index:999;pointer-events:none;box-shadow:var(--shadow2);}
+#toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ══ CAT COLORS ══ */
+.cl-produce{background:var(--sage-bg);color:#5a9a55;border-color:rgba(90,154,85,0.2);}
+.cl-meat{background:var(--pink-bg);color:var(--pink);border-color:rgba(232,116,138,0.2);}
+.cl-dairy{background:var(--blue-bg);color:var(--blue);border-color:rgba(74,144,217,0.2);}
+.cl-bakery{background:var(--amber-bg);color:var(--amber);border-color:rgba(240,160,80,0.2);}
+.cl-frozen{background:#e8f4fd;color:#4aa8d8;border-color:rgba(74,168,216,0.2);}
+.cl-pantry{background:#f5f0ed;color:#8b6f5e;border-color:rgba(139,111,94,0.2);}
+.cl-drinks{background:var(--lavender-bg);color:var(--lavender);border-color:rgba(164,143,216,0.2);}
+.cl-cleaning{background:#e8f7f5;color:var(--teal);border-color:rgba(43,181,160,0.2);}
+.cl-personal{background:#fde8f1;color:#d4547a;border-color:rgba(212,84,122,0.2);}
+.cl-other{background:var(--bg4);color:var(--text3);border-color:var(--border);}
+.bar-produce{background:var(--sage);}.bar-meat{background:var(--pink);}.bar-dairy{background:var(--blue);}
+.bar-bakery{background:var(--amber);}.bar-frozen{background:#4aa8d8;}.bar-pantry{background:#a1877a;}
+.bar-drinks{background:var(--lavender);}.bar-cleaning{background:var(--teal);}.bar-personal{background:#d4547a;}
+.bar-other{background:var(--text4);}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:900px){
+  :root{--sb:190px;}
+}
+@media(max-width:640px){
+  :root{--sb:0px;--tb:56px;}
+  .sb{display:none;}.bn{display:flex;}.fab{display:flex;}
+  .tb{left:0;}.main{margin-left:0;width:100%;padding-bottom:var(--bn);}
+  .content{padding:12px 12px 16px;}
+  .stats{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+  .sc{padding:14px 12px;}
+  .sc-val{font-size:22px;}
+  .tb-welcome{font-size:16px;}
+  .tb-right .tb-icon-btn{display:none;}.tb-btn{display:none;}
+  .ms{display:block;}
+  .ip-hero{grid-template-columns:1fr;gap:20px;}.ip-name{font-size:26px;}.ip-nav-r{display:none;}
+  .bg-grid{grid-template-columns:1fr 1fr;}.rec-grid{grid-template-columns:1fr;}.sim-grid{grid-template-columns:repeat(2,1fr);}
+  .data-bar{flex-direction:column;}
+  #toast{bottom:calc(var(--bn)+10px);}
+  .qa-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  /* Item row mobile: hide buttons, let name breathe */
+  .iacts{display:none;}
+  .ir{min-height:auto;padding:11px 4px;}
+  .in{white-space:normal;overflow:visible;text-overflow:unset;line-height:1.35;}
+  .im{white-space:normal;overflow:visible;text-overflow:unset;}
+}
+@media(min-width:641px){
+  .ms{display:none;}
+  .stats{grid-template-columns:repeat(4,1fr);}
+}
+/* ── DARK MODE ── */
+html.dark,body.dark{
+  --bg:#0c0c0d;--bg2:#111113;--bg3:#161618;--bg4:#1c1c1f;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.12);
+  --text:#f0ede8;--text2:#8a8784;--text3:#4e4c4a;--text4:#2a2928;
+  --teal:#3dba74;--teal-bg:rgba(61,186,116,0.12);
+  --pink:#e08090;--pink-bg:rgba(224,128,144,0.12);
+  --sage:#8bcc84;--sage-bg:rgba(139,204,132,0.12);
+  --lavender:#b09ee8;--lavender-bg:rgba(176,158,232,0.12);
+  --amber:#f0b070;--amber-bg:rgba(240,176,112,0.12);
+  --blue:#5aa0e8;--blue-bg:rgba(90,160,232,0.12);
+  --accent:#4a9fb8;--accent2:#3a8fa8;--accent-bg:rgba(74,159,184,0.12);
+  --green:#3dba74;--green-bg:rgba(61,186,116,0.12);
+  --red:#e05568;--red-bg:rgba(224,85,104,0.12);
+  --shadow:0 2px 12px rgba(0,0,0,0.3);
+  --shadow2:0 4px 20px rgba(0,0,0,0.4);
+}
+body.dark .sb{background:var(--bg2);}
+body.dark .tb{background:rgba(12,12,13,0.92);}
+body.dark .bn{background:rgba(12,12,13,0.96);}
+body.dark .sc-teal{background:rgba(61,186,116,0.12);}
+body.dark .sc-pink{background:rgba(224,128,144,0.12);}
+body.dark .sc-sage{background:rgba(139,204,132,0.12);}
+body.dark .sc-lav{background:rgba(176,158,232,0.12);}
+body.dark .ms{background:rgba(74,159,184,0.2);}
+body.dark .panel{background:var(--bg2);}
+body.dark .fi{background:var(--bg3);}
+body.dark .modal{background:var(--bg2);}
+body.dark .wa-panel{background:var(--bg2);}
+body.dark .wa-textarea{background:var(--bg3);}
+body.dark .bxs{background:var(--bg3);}
+body.dark .data-btn{background:var(--bg2);}
+body.dark .ip-page{background:var(--bg);}
+body.dark .ip-img{background:var(--bg2);}
+body.dark .ip-spec{background:var(--bg3);}
+body.dark .bc{background:var(--bg2);}
+body.dark .use{background:var(--bg2);}
+body.dark .rc{background:var(--bg2);}
+body.dark .sim{background:var(--bg2);}
+body.dark .qa-tile{background:var(--bg3);}
+body.dark .svc{background:rgba(255,255,255,0.03);}
+body.dark .sv-tag{background:var(--bg4);}
+body.dark .ir:hover{background:rgba(255,255,255,0.03);}
+body.dark .ff{background:rgba(61,186,116,0.1);}
+
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR desktop -->
+<aside class="sb">
+  <div class="sb-brand">
+    <div class="sb-brand-icon">🛒</div>
+    <div class="sb-brand-name">Grocery</div>
+  </div>
+  <div class="sb-section-label">Main Menu</div>
+  <button class="sb-item on" onclick="bnTab('list')">
+    <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    <span class="sb-item-label">Shopping List</span>
+  </button>
+  <button class="sb-item" onclick="bnTab('quickadd')">
+    <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    <span class="sb-item-label">Quick Add</span>
+  </button>
+  <button class="sb-item" onclick="bnTab('whatsapp')">
+    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span class="sb-item-label">Paste Message</span>
+  </button>
+  <div class="sb-section-label">Lists</div>
+  <button class="sb-item" onclick="bnTab('saved')">
+    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    <span class="sb-item-label">Saved Lists</span>
+  </button>
+  <div class="sb-gap"></div>
+  <div class="sb-bottom">
+    <button class="sb-export-btn" onclick="exportJSON()" style="margin-bottom:6px">
+      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download list (.json)
+    </button>
+    <button class="sb-export-btn" onclick="document.getElementById('file-import').click()">
+      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      Upload list (.json)
+    </button>
+  </div>
+</aside>
+
+<input type="file" id="file-import" accept=".json" onchange="importJSON(this)">
+
+<!-- TOPBAR -->
+<header class="tb">
+  <span class="tb-welcome" id="tb-title">Shopping List</span>
+  <div class="tb-search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" placeholder="Search items…" id="search-inp" oninput="doSearch(this.value)">
+  </div>
+  <div class="tb-right">
+    <button class="tb-btn" onclick="openAdd()">+ New Item</button>
+    <div class="tb-icon-btn" id="dark-toggle" onclick="toggleDark()" title="Toggle dark mode" style="font-size:16px">🌙</div>
+    <div class="tb-icon-btn" onclick="exportJSON()" title="Export">↓</div>
+    <div class="tb-icon-btn" onclick="document.getElementById('file-import').click()" title="Import">↑</div>
+  </div>
+</header>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="bn">
+  <button class="bn-item on" id="bn-list" onclick="bnTab('list')">
+    <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    <span>List</span>
+  </button>
+  <button class="bn-item" id="bn-quickadd" onclick="bnTab('quickadd')">
+    <svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    <span>Quick</span>
+  </button>
+  <button class="bn-item" id="bn-whatsapp" onclick="bnTab('whatsapp')">
+    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>Paste</span>
+  </button>
+  <button class="bn-item" id="bn-saved" onclick="bnTab('saved')">
+    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    <span>Saved</span>
+  </button>
+  <button class="bn-item" id="bn-export" onclick="exportJSON()">
+    <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+    <span>Export</span>
+  </button>
+  <button class="bn-item" id="bn-dark" onclick="toggleDark()">
+    <span id="bn-dark-icon" style="font-size:20px;line-height:1">🌙</span>
+    <span id="bn-dark-label">Dark</span>
+  </button>
+</nav>
+<button class="fab" id="fab-btn" onclick="openAdd()">+</button>
+
+<!-- MAIN -->
+<div class="main">
+<div class="content">
+
+  <!-- STAT CARDS -->
+  <div class="stats">
+    <div class="sc sc-teal">
+      <span class="sc-icon">🛒</span>
+      <div class="sc-lbl">Total Items</div>
+      <div class="sc-val" id="s-items">0</div>
+      <div class="sc-sub" id="s-pend">— pending</div>
+    </div>
+    <div class="sc sc-pink">
+      <span class="sc-icon">₨</span>
+      <div class="sc-lbl">PKR Total</div>
+      <div class="sc-val" id="s-total">0</div>
+      <div class="sc-sub" id="s-rem">PKR 0 remaining</div>
+    </div>
+    <div class="sc sc-sage">
+      <span class="sc-icon">✓</span>
+      <div class="sc-lbl">Checked Off</div>
+      <div class="sc-val" id="s-done">0</div>
+      <div class="sc-sub" id="s-pct"><b>0%</b> complete</div>
+    </div>
+    <div class="sc sc-lav">
+      <span class="sc-icon">◫</span>
+      <div class="sc-lbl">Categories</div>
+      <div class="sc-val" id="s-cats">0</div>
+      <div class="sc-sub">active</div>
+    </div>
+  </div>
+
+  <!-- MOBILE SUMMARY -->
+  <div class="ms">
+    <div class="ms-row">
+      <div class="ms-amt"><span class="ms-cur">PKR</span><span id="ms-amt">0</span></div>
+      <div class="ms-right"><div class="ms-pct" id="ms-pct">0% done</div><div class="ms-rem" id="ms-rem">PKR 0 remaining</div></div>
+    </div>
+    <div class="ms-pt"><div class="ms-pf" id="ms-pf" style="width:0%"></div></div>
+  </div>
+
+  <!-- LIST SECTION -->
+  <div id="section-list">
+    <div class="panel">
+      <div class="ph">
+        <div class="ph-top"><span class="pt">Shopping List</span></div>
+        <div class="chips">
+          <button class="chip on" onclick="setSort('category',this)">Category</button>
+          <button class="chip" onclick="setSort('name',this)">Name</button>
+          <button class="chip" onclick="setSort('price',this)">Price</button>
+          <button class="chip" onclick="setSort('recent',this)">Recent</button>
+        </div>
+      </div>
+      <div id="list-body"></div>
+    </div>
+    <div style="display:flex;gap:7px;margin-top:10px;">
+      <button class="bxs" style="flex:1;padding:10px" onclick="clearChecked()">Remove checked</button>
+      <button class="bxs danger" style="flex:1;padding:10px" onclick="clearAll()">Clear all</button>
+    </div>
+    <button class="trip-reset" onclick="resetTrip()">🛍 New shopping trip — uncheck all</button>
+    <div class="data-bar">
+      <button class="data-btn export" onclick="exportJSON()">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Download (.json)
+      </button>
+      <button class="data-btn imp" onclick="document.getElementById('file-import').click()">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Upload (.json)
+      </button>
+    </div>
+  </div>
+
+  <!-- QUICK ADD SECTION -->
+  <div id="section-quickadd" style="display:none;">
+    <div class="panel">
+      <div class="ph">
+        <div class="ph-top">
+          <span class="pt">Quick Add</span>
+          <span style="font-family:var(--b);font-size:10px;color:var(--text3)">Your purchase history</span>
+        </div>
+      </div>
+      <div id="qa-body"></div>
+    </div>
+  </div>
+
+  <!-- WHATSAPP SECTION -->
+  <div id="section-whatsapp" style="display:none;">
+    <div class="wa-panel">
+      <div class="wa-ph">
+        <div class="wa-icon">💬</div>
+        <div class="wa-title">Paste WhatsApp message</div>
+      </div>
+      <div class="wa-body">
+        <textarea class="wa-textarea" id="wa-text" placeholder="Paste your wife's WhatsApp message here — even with other conversation mixed in. Claude will extract only the grocery items."></textarea>
+        <button class="wa-btn" onclick="parseWA()">Extract grocery items →</button>
+        <div class="wa-results" id="wa-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAVED SECTION -->
+  <div id="section-saved" style="display:none;">
+    <div class="panel">
+      <div class="ph">
+        <div class="ph-top">
+          <span class="pt">Saved Lists</span>
+          <button class="bxs gold" style="width:auto;padding:6px 14px" onclick="saveList()">Save current</button>
+        </div>
+      </div>
+      <div id="saved-body" style="padding:0 3px 3px;"></div>
+    </div>
+    <div style="margin-top:14px;" class="panel">
+      <div class="ph"><div class="ph-top"><span class="pt">By Category</span></div></div>
+      <div class="cb" id="cb-body-m"></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ADD/EDIT MODAL -->
+<div class="ov" id="add-ov" onclick="maybeClose(event)">
+  <div class="modal">
+    <div class="modal-t" id="modal-ttl">Add Item</div>
+    <div class="fg"><label class="fl">Item name</label><input class="fi" type="text" id="inp-name" placeholder="e.g. Mahi Mahi boneless" autocomplete="off"/></div>
+    <div class="fr">
+      <div class="fg" style="margin:0"><label class="fl">Category</label>
+        <select class="fi" id="inp-cat">
+          <option value="produce">🥦 Produce</option><option value="meat">🥩 Meat & Fish</option>
+          <option value="dairy">🥛 Dairy</option><option value="bakery">🍞 Bakery</option>
+          <option value="frozen">🧊 Frozen</option><option value="pantry">🫙 Pantry</option>
+          <option value="drinks">🧃 Drinks & Supps</option><option value="cleaning">🧹 Cleaning</option>
+          <option value="personal">🧴 Personal</option><option value="other">📦 Other</option>
+        </select>
+      </div>
+      <div class="fg" style="margin:0"><label class="fl">Unit</label>
+        <select class="fi" id="inp-unit">
+          <option value="pcs">pcs</option><option value="kg">kg</option><option value="g">g</option>
+          <option value="L">L</option><option value="ml">ml</option><option value="dozen">dozen</option>
+          <option value="pack">pack</option><option value="box">box</option>
+          <option value="bags">bags</option><option value="softgels">softgels</option>
+        </select>
+      </div>
+    </div>
+    <div class="fr" style="margin-top:10px">
+      <div class="fg" style="margin:0"><label class="fl">Quantity</label><input class="fi" type="number" id="inp-qty" value="1" min="0.1" step="0.1" inputmode="decimal"/></div>
+      <div class="fg" style="margin:0"><label class="fl">Price / unit (PKR)</label><input class="fi" type="number" id="inp-price" placeholder="0" min="0" inputmode="numeric"/></div>
+    </div>
+    <div class="fg" style="margin-top:10px"><label class="fl">Buy online (URL)</label><input class="fi" type="url" id="inp-url" placeholder="https://naheed.pk/…" inputmode="url"/></div>
+    <div class="fg" style="margin-top:10px"><label class="fl">Notes (optional)</label><input class="fi" type="text" id="inp-notes" placeholder="e.g. organic, Nature's Bounty"/></div>
+    <!-- Quick add toggle -->
+    <label class="qa-toggle-row">
+      <div>
+        <div class="qa-toggle-label">Save to Quick Add catalogue</div>
+        <div class="qa-toggle-sub">Add to your reusable items for fast shopping</div>
+      </div>
+      <input type="checkbox" class="qa-toggle-check" id="inp-qa" checked>
+    </label>
+    <div class="macts">
+      <button class="m-cancel" onclick="closeAdd()">Cancel</button>
+      <button class="m-save" id="modal-save" onclick="saveItem()">Add to List</button>
+    </div>
+  </div>
+</div>
+
+<!-- ITEM PAGE -->
+<div class="ip-page" id="ip-page">
+  <div class="ip-inner">
+    <div class="ip-nav">
+      <button class="ip-back" onclick="closeIP()">← Back to list</button>
+      <div class="ip-brand">Grocery</div>
+      <div class="ip-nav-r">
+        <span class="ip-nav-link">Products</span>
+        <span class="ip-nav-link">Recipes</span>
+        <span class="ip-nav-link">Nutrition</span>
+      </div>
+    </div>
+    <div id="ip-content"></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+const CATS={produce:{label:'Produce',e:'🥦'},meat:{label:'Meat & Fish',e:'🥩'},dairy:{label:'Dairy',e:'🥛'},bakery:{label:'Bakery',e:'🍞'},frozen:{label:'Frozen',e:'🧊'},pantry:{label:'Pantry',e:'🫙'},drinks:{label:'Drinks & Supps',e:'🧃'},cleaning:{label:'Cleaning',e:'🧹'},personal:{label:'Personal',e:'🧴'},other:{label:'Other',e:'📦'}};
+const API='https://api.anthropic.com/v1/messages';
+const MDL='claude-sonnet-4-20250514';
+const TAB_TITLES={list:'Shopping List',quickadd:'Quick Add',whatsapp:'Paste Message',saved:'Saved Lists'};
+
+function imgUrl(n){return`https://source.unsplash.com/600x600/?${encodeURIComponent(n.toLowerCase().replace(/\b(boneless|fresh|organic|raw|extra virgin|softgels|10,?000iu)\b/gi,'').trim())},food`;}
+async function callClaude(prompt,maxT){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json','x-api-key':'','anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:MDL,max_tokens:maxT||800,messages:[{role:'user',content:prompt}]})});
+  const d=await r.json();
+  return d.content?.find(c=>c.type==='text')?.text||'';
+}
+
+let items=[],favs=[],hist=[],sort='category',q='',editId=null;
+
+function normaliseHist(h){
+  // Support both old field names (lastCat/lastUnit/lastQty/lastPrice/lastUrl/lastNotes)
+  // and new field names (cat/unit/qty/price/url/notes)
+  return {
+    key: h.key,
+    name: h.name,
+    count: h.count||1,
+    cat: h.cat||h.lastCat||'other',
+    unit: h.unit||h.lastUnit||'pcs',
+    qty: h.qty!=null?h.qty:(h.lastQty!=null?h.lastQty:1),
+    price: h.price!=null?h.price:(h.lastPrice!=null?h.lastPrice:0),
+    url: h.url||h.lastUrl||'',
+    notes: h.notes!=null?h.notes:(h.lastNotes!=null?h.lastNotes:''),
+    ts: h.ts||Date.now()
+  };
+}
+function load(){
+  try{items=JSON.parse(localStorage.getItem('gd7_items')||'[]');}catch{items=[];}
+  try{favs=JSON.parse(localStorage.getItem('gd7_favs')||'[]');}catch{favs=[];}
+  try{const raw=JSON.parse(localStorage.getItem('gd7_hist')||'[]');hist=raw.map(normaliseHist);}catch{hist=[];}
+}
+function persist(){
+  localStorage.setItem('gd7_items',JSON.stringify(items));
+  localStorage.setItem('gd7_favs',JSON.stringify(favs));
+  localStorage.setItem('gd7_hist',JSON.stringify(hist));
+}
+
+/* ── HISTORY ── */
+function addToHist(it,force){
+  // force=true adds even if already exists (e.g. when toggling QA on item page)
+  const key=it.name.toLowerCase().trim();
+  const ex=hist.find(h=>h.key===key);
+  if(ex){
+    ex.count=(ex.count||1)+1;
+    // always update category from actual item data
+    ex.cat=it.cat;ex.unit=it.unit;ex.qty=it.qty;ex.price=it.price;ex.url=it.url;ex.notes=it.notes;ex.ts=Date.now();
+  }else{
+    hist.push({key,name:it.name,count:1,cat:it.cat,unit:it.unit,qty:it.qty,price:it.price,url:it.url,notes:it.notes,ts:Date.now()});
+  }
+  persist();
+}
+function removeFromHist(key){hist=hist.filter(h=>h.key!==key);persist();renderQA();}
+function isInHist(name){return!!hist.find(h=>h.key===name.toLowerCase().trim());}
+
+/* ── EXPORT / IMPORT ── */
+function exportJSON(){
+  if(!items.length){toast('Nothing to export');return;}
+  const blob=new Blob([JSON.stringify({version:1,exported:new Date().toISOString(),items,favourites:favs,history:hist},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');
+  a.href=url;a.download=`grocery-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);
+  toast('Downloaded grocery-'+new Date().toISOString().slice(0,10)+'.json');
+}
+function importJSON(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const data=JSON.parse(e.target.result);
+      if(!data.items||!Array.isArray(data.items))throw new Error();
+      const replace=!items.length||confirm('Replace list?\n\nOK = Replace  |  Cancel = Merge');
+      if(replace){items=data.items;if(data.favourites)favs=data.favourites;if(data.history)hist=data.history.map(normaliseHist);}
+      else{const ids=new Set(items.map(i=>i.id));data.items.forEach(it=>{if(!ids.has(it.id))items.push({...it,id:Date.now()+Math.random()});});if(data.history)data.history.forEach(h=>{if(!hist.find(x=>x.key===h.key))hist.push(normaliseHist(h));});}
+      persist();render();renderQA();toast('Imported '+data.items.length+' items');
+    }catch{toast('Error: invalid JSON file');}
+    input.value='';
+  };
+  reader.readAsText(file);
+}
+
+/* ── ADD / EDIT MODAL ── */
+function openAdd(pre){
+  editId=null;
+  document.getElementById('modal-ttl').textContent='Add Item';
+  document.getElementById('modal-save').textContent='Add to List';
+  ['name','url','notes'].forEach(f=>document.getElementById('inp-'+f).value=pre?.[f]||'');
+  document.getElementById('inp-qty').value=pre?.qty||'1';
+  document.getElementById('inp-price').value=pre?.price||'';
+  if(pre?.cat)document.getElementById('inp-cat').value=pre.cat;
+  if(pre?.unit)document.getElementById('inp-unit').value=pre.unit;
+  document.getElementById('inp-qa').checked=true;
+  document.getElementById('add-ov').classList.add('open');
+  setTimeout(()=>document.getElementById('inp-name').focus(),80);
+}
+function openEdit(id){
+  const it=items.find(i=>i.id===id);if(!it)return;
+  editId=id;
+  document.getElementById('modal-ttl').textContent='Edit Item';
+  document.getElementById('modal-save').textContent='Save Changes';
+  document.getElementById('inp-name').value=it.name;
+  document.getElementById('inp-cat').value=it.cat;
+  document.getElementById('inp-unit').value=it.unit;
+  document.getElementById('inp-qty').value=it.qty;
+  document.getElementById('inp-price').value=it.price||'';
+  document.getElementById('inp-url').value=it.url||'';
+  document.getElementById('inp-notes').value=it.notes||'';
+  document.getElementById('inp-qa').checked=isInHist(it.name);
+  document.getElementById('add-ov').classList.add('open');
+}
+function closeAdd(){document.getElementById('add-ov').classList.remove('open');editId=null;}
+function maybeClose(e){if(e.target.id==='add-ov')closeAdd();}
+
+function saveItem(){
+  const name=document.getElementById('inp-name').value.trim();
+  if(!name){toast('Enter an item name');return;}
+  const addToQA=document.getElementById('inp-qa').checked;
+  const o={name,cat:document.getElementById('inp-cat').value,unit:document.getElementById('inp-unit').value,qty:parseFloat(document.getElementById('inp-qty').value)||1,price:parseFloat(document.getElementById('inp-price').value)||0,url:document.getElementById('inp-url').value.trim(),notes:document.getElementById('inp-notes').value.trim()};
+  if(editId){
+    const i=items.findIndex(x=>x.id===editId);
+    if(i>-1)items[i]={...items[i],...o};
+    // handle QA toggle on edit
+    const key=o.name.toLowerCase().trim();
+    if(addToQA){addToHist({...o},true);}
+    else{hist=hist.filter(h=>h.key!==key);}
+    toast('Updated: '+name);
+  }else{
+    const ni={...o,id:Date.now(),checked:false,ts:Date.now()};
+    items.push(ni);
+    if(addToQA)addToHist(ni,true);
+    toast('Added: '+name);
+  }
+  persist();closeAdd();render();renderQA();
+}
+
+function toggleItem(id){const it=items.find(i=>i.id===id);if(it){it.checked=!it.checked;persist();render();}}
+function deleteItem(id){if(confirm('Remove this item?')){items=items.filter(i=>i.id!==id);persist();render();toast('Removed');}}
+function clearChecked(){items=items.filter(i=>!i.checked);persist();render();toast('Checked items removed');}
+function clearAll(){if(!items.length)return;if(confirm('Clear entire list?')){items=[];persist();render();toast('Cleared');}}
+function resetTrip(){if(!items.length){toast('List is empty');return;}if(confirm('Uncheck all items for a new shopping trip?')){items.forEach(i=>i.checked=false);persist();render();toast('All unchecked — ready!');}}
+function setSort(m,el){sort=m;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');render();}
+function doSearch(v){q=v.toLowerCase();render();}
+
+function getSorted(){
+  let arr=items.filter(i=>!q||i.name.toLowerCase().includes(q)||(i.notes||'').toLowerCase().includes(q));
+  if(sort==='category')arr.sort((a,b)=>a.cat.localeCompare(b.cat)||a.name.localeCompare(b.name));
+  else if(sort==='name')arr.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(sort==='price')arr.sort((a,b)=>(b.price*b.qty)-(a.price*a.qty));
+  else arr.sort((a,b)=>b.ts-a.ts);
+  return arr;
+}
+function fmt(n){return Math.round(n).toLocaleString();}
+
+function render(){
+  const sorted=getSorted();
+  const total=items.reduce((s,i)=>s+i.price*i.qty,0);
+  const chk=items.filter(i=>i.checked).length;
+  const rem=items.filter(i=>!i.checked).reduce((s,i)=>s+i.price*i.qty,0);
+  const pct=items.length?Math.round(chk/items.length*100):0;
+  const cats=new Set(items.map(i=>i.cat)).size;
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};
+  const sw=(id,v)=>{const el=document.getElementById(id);if(el)el.style.width=v;};
+  set('s-items',items.length);set('s-total',fmt(total));set('s-done',chk);set('s-cats',cats);
+  set('s-pend',(items.length-chk)+' pending');set('s-rem','PKR '+fmt(rem)+' remaining');set('s-pct',pct+'%');
+  set('ms-amt',fmt(total));set('ms-pct',pct+'% done');set('ms-rem','PKR '+fmt(rem)+' remaining');
+  sw('ms-pf',pct+'%');
+  renderList(sorted);renderBreakdown();renderSaved();
+}
+
+function renderList(sorted){
+  const body=document.getElementById('list-body');
+  if(!sorted.length){body.innerHTML=`<div class="empty"><div class="empty-ico">🛒</div><div class="empty-t">List is empty</div><div class="empty-s">Tap <strong>+ New Item</strong> above, or use <strong>Quick Add</strong> for your regulars.</div></div>`;return;}
+  if(sort==='category'){
+    const grp={};sorted.forEach(it=>{if(!grp[it.cat])grp[it.cat]=[];grp[it.cat].push(it);});
+    body.innerHTML=Object.entries(grp).map(([cat,its])=>{
+      const sub=its.reduce((s,i)=>s+i.price*i.qty,0);
+      const ci=CATS[cat]||CATS.other;
+      return`<div class="cs"><div class="ch"><span class="cat-badge cl-${cat}">${ci.e} ${ci.label}</span><span class="cc">${its.length}</span><span class="csub">PKR ${fmt(sub)}</span></div>${its.map(itemRow).join('')}</div>`;
+    }).join('');
+  }else{body.innerHTML=`<div class="cs">${sorted.map(itemRow).join('')}</div>`;}
+}
+
+function itemRow(it){
+  const tot=it.price&&it.qty?`PKR ${fmt(it.price*it.qty)}`:'—';
+  const up=it.price?fmt(it.price)+'/'+it.unit:'';
+  const lnk=it.url?`<a href="${it.url}" target="_blank" class="ib" onclick="event.stopPropagation()">↗</a>`:'';
+  return`<div class="ir ${it.checked?'chk':''}" onclick="openIP(${it.id})">
+    <div class="ck" onclick="event.stopPropagation();toggleItem(${it.id})">${it.checked?'✓':''}</div>
+    <div class="inc"><div class="in">${it.name}</div><div class="im">${it.qty} ${it.unit}${it.notes?' · '+it.notes:''}</div></div>
+    <div class="ipc"><div class="ip-val">${tot}</div><div class="iup">${up}</div></div>
+    <div class="iacts">
+      ${lnk}
+      <button class="ib edit" onclick="event.stopPropagation();openEdit(${it.id})" title="Edit">✎</button>
+      <button class="ib del" onclick="event.stopPropagation();deleteItem(${it.id})" title="Delete">×</button>
+    </div>
+  </div>`;
+}
+
+function renderBreakdown(){
+  const t={};items.forEach(i=>{if(!t[i.cat])t[i.cat]=0;t[i.cat]+=i.price*i.qty;});
+  const mx=Math.max(1,...Object.values(t));
+  const html=Object.keys(t).length
+    ?Object.entries(t).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="cb-row"><div class="cb-n">${CATS[c]?.e||'📦'} ${CATS[c]?.label||c}</div><div class="cb-bw"><div class="cb-bar bar-${c}" style="width:${Math.round(v/mx*100)}%"></div></div><div class="cb-v">PKR ${fmt(v)}</div></div>`).join('')
+    :`<p style="font-size:10px;color:var(--text3);padding:4px 0">No items yet</p>`;
+  const d=document.getElementById('cb-body-m');if(d)d.innerHTML=html;
+}
+
+function renderSaved(){
+  const body=document.getElementById('saved-body');if(!body)return;
+  body.innerHTML=favs.length
+    ?favs.map(f=>{
+      const prev=f.items.slice(0,3).map(i=>`<span class="sv-tag">${i.name}</span>`).join('');
+      const more=f.items.length>3?`<span class="sv-tag">+${f.items.length-3}</span>`:'';
+      const t=f.items.reduce((s,i)=>s+i.price*i.qty,0);
+      return`<div class="svc"><div class="sv-n">${f.name}</div><div class="sv-m">${f.items.length} items · ${f.date} · PKR ${fmt(t)}</div><div class="sv-tags">${prev}${more}</div><div class="sv-acts"><button class="bxs gold" onclick="loadFav(${f.id})">Load</button><button class="bxs" onclick="appendFav(${f.id})">Append</button><button class="bxs" onclick="exportFav(${f.id})">↓</button><button class="bxs danger" onclick="delFav(${f.id})">Del</button></div></div>`;
+    }).join('')
+    :`<p style="font-size:10px;color:var(--text3);padding:14px 18px">No saved lists yet. Add items then tap "Save current".</p>`;
+}
+
+/* ── QUICK ADD — two buttons per tile: Add & Remove ── */
+function renderQA(){
+  const body=document.getElementById('qa-body');if(!body)return;
+  if(!hist.length){body.innerHTML=`<div class="qa-empty">Your purchase history will appear here.<br>Add items and they'll show up here for quick re-adding next time.</div>`;return;}
+  const inListSet=new Set(items.map(i=>i.name.toLowerCase().trim()));
+  const sorted=[...hist].sort((a,b)=>(b.count||0)-(a.count||0));
+  const grp={};
+  sorted.forEach(h=>{
+    // use actual cat from hist entry, default to 'other' only if missing
+    const c=h.cat||'other';
+    if(!grp[c])grp[c]=[];grp[c].push(h);
+  });
+  body.innerHTML=Object.entries(grp).map(([cat,hs])=>{
+    const ci=CATS[cat]||CATS.other;
+    return`<div class="qa-cat-section"><div class="qa-cat-hdr"><span class="cat-badge cl-${cat}">${ci.e} ${ci.label}</span><span class="cc" style="color:var(--text3);margin-left:4px">${hs.length} item${hs.length!==1?'s':''}</span></div></div>
+    <div class="qa-grid">${hs.map(h=>{
+      const inL=inListSet.has(h.key);
+      const esc=h.key.replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;');
+      return`<div class="qa-tile ${inL?'in-list':''}">
+        <div class="qa-emoji">${CATS[h.cat]?.e||'📦'}</div>
+        <div class="qa-name" title="${h.name}">${h.name}</div>
+        <div class="qa-meta">${h.qty} ${h.unit}${h.count>1?' · ×'+h.count:''}</div>
+        ${inL?'<div class="qa-in-list">✓ In list</div>':''}
+        <div class="qa-tile-actions">
+          <button class="qa-tile-btn add" onclick="qaAdd('${esc}')" ${inL?'disabled':''} title="${inL?'Already in list':'Add to list'}">${inL?'✓ Added':'+ Add'}</button>
+          <button class="qa-tile-btn remove" onclick="qaRemove('${esc}')" title="Remove from catalogue">× Del</button>
+        </div>
+      </div>`;
+    }).join('')}</div>`;
+  }).join('');
+}
+
+function qaAdd(key){
+  const h=hist.find(x=>x.key===key);if(!h)return;
+  if(items.find(i=>i.name.toLowerCase().trim()===key)){toast(h.name+' already in list');return;}
+  const ni={id:Date.now(),name:h.name,cat:h.cat||'other',unit:h.unit||'pcs',qty:h.qty||1,price:h.price||0,url:h.url||'',notes:h.notes||'',checked:false,ts:Date.now()};
+  items.push(ni);
+  // increment count in history
+  const hEntry=hist.find(x=>x.key===key);
+  if(hEntry)hEntry.count=(hEntry.count||1)+1;
+  persist();render();renderQA();toast('Added: '+h.name);
+}
+function qaRemove(key){removeFromHist(key);toast('Removed from Quick Add');}
+
+/* ── WHATSAPP ── */
+async function parseWA(){
+  const text=document.getElementById('wa-text').value.trim();
+  if(!text){toast('Paste a message first');return;}
+  const btn=document.querySelector('.wa-btn');btn.textContent='Extracting…';btn.disabled=true;
+  document.getElementById('wa-results').innerHTML='';
+  try{
+    const raw=await callClaude(`Extract ONLY grocery/food/household shopping items from this WhatsApp conversation. Ignore all non-grocery text.\nReturn ONLY a JSON array of strings, no other text:\n["item 1","item 2"]\nMessage:\n${text}`,400);
+    const extracted=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    if(!extracted.length){document.getElementById('wa-results').innerHTML=`<p style="font-size:12px;color:var(--text3);padding:8px 0">No grocery items found.</p>`;return;}
+    document.getElementById('wa-results').innerHTML=
+      `<p style="font-family:var(--b);font-size:10px;color:var(--text3);margin-bottom:8px;letter-spacing:0.06em;text-transform:uppercase">${extracted.length} items found — select to add:</p>`
+      +extracted.map((item,i)=>`<div class="wa-item"><input type="checkbox" class="wa-item-check" id="wac${i}" checked><label class="wa-item-name" for="wac${i}">${item}</label></div>`).join('')
+      +`<button class="wa-confirm" onclick="confirmWA(${JSON.stringify(extracted).replace(/"/g,'&quot;')})">Add checked items to list</button>`;
+  }catch{
+    document.getElementById('wa-results').innerHTML=`<p style="font-size:12px;color:var(--red);padding:8px 0">Could not connect — check internet.</p>`;
+  }
+  btn.textContent='Extract grocery items →';btn.disabled=false;
+}
+
+function confirmWA(extracted){
+  let added=0;
+  document.querySelectorAll('.wa-item-check').forEach((chk,i)=>{
+    if(chk.checked&&extracted[i]){
+      const name=extracted[i].trim();if(!name)return;
+      const ni={id:Date.now()+i,name,cat:'other',unit:'pcs',qty:1,price:0,url:'',notes:'',checked:false,ts:Date.now()+i};
+      items.push(ni);added++;
+    }
+  });
+  persist();render();
+  document.getElementById('wa-text').value='';
+  document.getElementById('wa-results').innerHTML='';
+  toast(`Added ${added} item${added!==1?'s':''} to list`);
+  bnTab('list');
+}
+
+/* ── SAVED LISTS ── */
+function saveList(){if(!items.length){toast('List is empty');return;}const name=prompt('Name this list:');if(!name)return;favs.push({id:Date.now(),name,items:items.map(i=>({...i,checked:false})),date:new Date().toLocaleDateString()});persist();renderSaved();toast(`Saved as "${name}"`);}
+function loadFav(id){const f=favs.find(x=>x.id===id);if(!f)return;if(items.length&&!confirm('Replace current list?'))return;items=f.items.map(i=>({...i,id:Date.now()+Math.random(),checked:false,ts:Date.now()}));persist();render();toast(`Loaded "${f.name}"`);}
+function appendFav(id){const f=favs.find(x=>x.id===id);if(!f)return;f.items.forEach(i=>items.push({...i,id:Date.now()+Math.random(),checked:false,ts:Date.now()}));persist();render();toast('Items appended');}
+function exportFav(id){const f=favs.find(x=>x.id===id);if(!f)return;const blob=new Blob([JSON.stringify({version:1,items:f.items,favourites:[],history:[]},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=f.name.replace(/\s+/g,'-').toLowerCase()+'.json';a.click();URL.revokeObjectURL(url);}
+function delFav(id){favs=favs.filter(f=>f.id!==id);persist();renderSaved();toast('Removed');}
+
+/* ── ITEM PAGE ── */
+async function openIP(id){
+  const it=items.find(i=>i.id===id);if(!it)return;
+  const ci=CATS[it.cat]||CATS.other;
+  const tot=it.price&&it.qty?`PKR ${fmt(it.price*it.qty)}`:'Price not set';
+  const up=it.price?`PKR ${fmt(it.price)} / ${it.unit}`:'—';
+  const inQA=isInHist(it.name);
+  const content=document.getElementById('ip-content');
+  content.innerHTML=`
+    <div class="ip-products-hdr">Products</div>
+    <div class="ip-hero">
+      <div class="ip-img" id="ip-img-w">
+        <div class="ip-img-load" id="ip-img-ld"><div class="ai-dots"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div><span class="ai-txt" style="margin-top:8px">Loading image</span></div>
+      </div>
+      <div>
+        <div class="ip-cat">${ci.label}</div>
+        <div class="ip-name" id="ip-name-el">${it.name}</div>
+        <div class="ip-divider"></div>
+        <div class="ip-price-block">
+          <div class="ip-price-lbl">Price</div>
+          <div><span class="ip-price-from">from</span><span class="ip-price">${tot}</span><span class="ip-price-unit">${it.qty} ${it.unit}</span></div>
+        </div>
+        <div class="ip-specs">
+          <div class="ip-spec"><div class="ip-spec-l">Unit price</div><div class="ip-spec-v">${up}</div></div>
+          <div class="ip-spec"><div class="ip-spec-l">Category</div><div class="ip-spec-v">${ci.label}</div></div>
+          ${it.notes?`<div class="ip-spec" style="grid-column:span 2"><div class="ip-spec-l">Notes</div><div class="ip-spec-v">${it.notes}</div></div>`:''}
+        </div>
+        <div class="ip-acts">
+          ${it.url?`<a href="${it.url}" target="_blank" class="ip-btn ip-btn-primary">↗ Buy online</a>`:''}
+          <button class="ip-btn ip-btn-chk ${it.checked?'on':''}" id="ip-chk-btn" onclick="toggleFromIP(${it.id})">${it.checked?'✓ Done':'Mark done'}</button>
+          <button class="ip-btn ip-btn-edit" onclick="closeIP();openEdit(${it.id})">✎ Edit</button>
+          <button class="ip-btn ip-btn-qa ${inQA?'added':''}" id="ip-qa-btn" onclick="toggleQAFromIP(${it.id})">${inQA?'★ In Quick Add':'☆ Add to Quick Add'}</button>
+          <button class="ip-btn ip-btn-outline" onclick="deleteFromIP(${it.id})">Remove</button>
+        </div>
+      </div>
+    </div>
+    <div id="ip-ai"><div class="ai-block"><div class="ai-dots"><div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div></div><div class="ai-txt" style="margin-top:9px">Fetching live data for ${it.name}…</div></div></div>`;
+
+  document.getElementById('ip-page').classList.add('open');
+  document.getElementById('ip-page').scrollTop=0;
+
+  const wrap=document.getElementById('ip-img-w');
+  const img=new Image();
+  img.onload=()=>{document.getElementById('ip-img-ld')?.remove();const el=document.createElement('img');el.src=img.src;wrap.appendChild(el);};
+  img.onerror=()=>{const ld=document.getElementById('ip-img-ld');if(ld)ld.innerHTML=`<div style="font-size:60px;display:flex;align-items:center;justify-content:center;height:100%">${ci.e}</div>`;};
+  img.src=imgUrl(it.name);
+
+  try{
+    const raw=await callClaude(`Food/grocery/health expert. For "${it.name}" (${ci.label}), return ONLY valid JSON, no markdown:\n{"latin":"scientific name or empty","benefits":[{"title":"short title","detail":"one sentence with data"}],"uses":["use 1","use 2","use 3","use 4","use 5"],"recipes":[{"name":"Recipe Name","time":"XX min","difficulty":"Easy|Medium|Hard","steps":"2-3 sentence method","search_url":"https://www.google.com/search?q=recipe+name+recipe"}],"similar":[{"emoji":"🍋","name":"item name"}],"fun_fact":"one specific interesting fact"}\nExactly 5 benefits, 5 uses, 2 recipes, 4 similar. Highly specific to "${it.name}".`,1000);
+    const data=JSON.parse(raw.replace(/```json|```/g,'').trim());
+    if(data.latin){const ne=document.getElementById('ip-name-el');ne.insertAdjacentHTML('afterend',`<div class="ip-latin">${data.latin}</div>`);}
+    document.getElementById('ip-ai').innerHTML=`
+      <div class="ip-sec"><div class="ip-content-hdr"><div class="ip-content-lbl">Health Benefits</div><div class="ip-content-line"></div></div>
+        <div class="bg-grid">${(data.benefits||[]).map((b,i)=>`<div class="bc"><div class="bc-num">0${i+1}</div><div class="bc-t">${b.title||b}</div><div class="bc-d">${b.detail||''}</div></div>`).join('')}</div>
+      </div>
+      <div class="ip-sec"><div class="ip-content-hdr"><div class="ip-content-lbl">Common Uses</div><div class="ip-content-line"></div></div>
+        <div class="uses-list">${(data.uses||[]).map((u,i)=>`<div class="use"><div class="use-n">0${i+1}</div><div class="use-t">${u}</div></div>`).join('')}</div>
+      </div>
+      <div class="ip-sec"><div class="ip-content-hdr"><div class="ip-content-lbl">Recipes</div><div class="ip-content-line"></div></div>
+        <div class="rec-grid">${(data.recipes||[]).map(r=>`<div class="rc"><div class="rc-n">${r.name}</div><div class="rc-meta"><span class="rc-tag">⏱ ${r.time}</span><span class="rc-tag">· ${r.difficulty||'Medium'}</span></div><div class="rc-div"></div><div class="rc-steps">${r.steps}</div><a href="${r.search_url||`https://www.google.com/search?q=${encodeURIComponent(r.name+' recipe')}`}" target="_blank" class="rc-link">View full recipe ↗</a></div>`).join('')}</div>
+      </div>
+      ${data.fun_fact?`<div class="ip-sec"><div class="ip-content-hdr"><div class="ip-content-lbl">Did you know?</div><div class="ip-content-line"></div></div><div class="ff"><div class="ff-text">${data.fun_fact}</div></div></div>`:''}
+      <div class="ip-sec"><div class="ip-content-hdr"><div class="ip-content-lbl">Similar Items</div><div class="ip-content-line"></div></div>
+        <div class="sim-grid">${(data.similar||[]).map(s=>`<div class="sim"><div class="sim-ico">${s.emoji||'🍽️'}</div><div class="sim-n">${s.name}</div></div>`).join('')}</div>
+      </div>`;
+  }catch{
+    document.getElementById('ip-ai').innerHTML=`<div class="ai-block"><div class="ai-txt">Go online for live nutrition, recipes & benefits.</div></div>`;
+  }
+}
+
+function toggleFromIP(id){
+  toggleItem(id);const it=items.find(i=>i.id===id);if(!it)return;
+  const btn=document.getElementById('ip-chk-btn');
+  if(btn){btn.className=`ip-btn ip-btn-chk ${it.checked?'on':''}`;btn.textContent=it.checked?'✓ Done':'Mark done';}
+}
+function toggleQAFromIP(id){
+  const it=items.find(i=>i.id===id);if(!it)return;
+  const btn=document.getElementById('ip-qa-btn');
+  const inQA=isInHist(it.name);
+  if(inQA){
+    // remove from QA
+    hist=hist.filter(h=>h.key!==it.name.toLowerCase().trim());
+    persist();
+    if(btn){btn.className='ip-btn ip-btn-qa';btn.textContent='☆ Add to Quick Add';}
+    toast('Removed from Quick Add');
+  }else{
+    // add to QA
+    addToHist(it,true);
+    if(btn){btn.className='ip-btn ip-btn-qa added';btn.textContent='★ In Quick Add';}
+    toast('Added to Quick Add catalogue');
+  }
+}
+function deleteFromIP(id){if(confirm('Remove this item?')){deleteItem(id);closeIP();}}
+function closeIP(){document.getElementById('ip-page').classList.remove('open');}
+
+/* ── TABS ── */
+const TABS=['list','quickadd','whatsapp','saved'];
+function bnTab(tab){
+  TABS.forEach(s=>{const el=document.getElementById('section-'+s);if(el)el.style.display=s===tab?'block':'none';});
+  document.querySelectorAll('.bn-item').forEach(b=>b.classList.remove('on'));
+  document.querySelectorAll('.sb-item').forEach((b,i)=>b.classList.toggle('on',['list','quickadd','whatsapp','saved'].indexOf(tab)===i));
+  const bn=document.getElementById('bn-'+tab);if(bn)bn.classList.add('on');
+  const fab=document.getElementById('fab-btn');
+  if(fab)fab.style.display=tab==='list'?'flex':'none';
+  const tt=document.getElementById('tb-title');if(tt)tt.textContent=TAB_TITLES[tab]||'Grocery';
+  if(tab==='quickadd')renderQA();
+}
+
+function toggleDark(){
+  const isDark=document.body.classList.toggle('dark');document.documentElement.classList.toggle('dark',isDark);
+  localStorage.setItem('gd7_dark',isDark?'1':'0');
+  const btn=document.getElementById('dark-toggle');
+  if(btn)btn.textContent=isDark?'☀️':'🌙';
+  const mico=document.getElementById('bn-dark-icon');if(mico)mico.textContent=isDark?'☀️':'🌙';
+  const mlbl=document.getElementById('bn-dark-label');if(mlbl)mlbl.textContent=isDark?'Light':'Dark';
+}
+function initDark(){
+  const saved=localStorage.getItem('gd7_dark');
+  // default to DARK mode
+  const isDark=saved===null?true:saved==='1';
+  if(isDark){document.body.classList.add('dark');document.documentElement.classList.add('dark');const btn=document.getElementById('dark-toggle');if(btn)btn.textContent='☀️';const mico=document.getElementById('bn-dark-icon');if(mico)mico.textContent='☀️';const mlbl=document.getElementById('bn-dark-label');if(mlbl)mlbl.textContent='Light';}
+  else{document.body.classList.remove('dark');document.documentElement.classList.remove('dark');}
+}
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2400);}
+
+document.getElementById('inp-name').addEventListener('keydown',e=>{if(e.key==='Enter')saveItem();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAdd();closeIP();}});
+let ty=0;
+document.getElementById('ip-page').addEventListener('touchstart',e=>{ty=e.touches[0].clientY;},{passive:true});
+document.getElementById('ip-page').addEventListener('touchend',e=>{if(e.changedTouches[0].clientY-ty>80&&document.getElementById('ip-page').scrollTop===0)closeIP();},{passive:true});
+
+/* ── SEED DATA ── */
+function preload(){
+  if(localStorage.getItem('gd7_items'))return;
+  const now=Date.now();
+  const seed=[
+    {name:'Bananas',cat:'produce',qty:6,unit:'pcs',price:0,url:'https://freshbasket.com.pk',notes:''},
+    {name:'Green Apples',cat:'produce',qty:1,unit:'kg',price:0,url:'https://freshbasket.com.pk',notes:''},
+    {name:'Apples',cat:'produce',qty:1,unit:'kg',price:0,url:'https://freshbasket.com.pk',notes:''},
+    {name:'Mahi Mahi boneless',cat:'meat',qty:1,unit:'kg',price:0,url:'https://fishcorner.pk',notes:''},
+    {name:'Extra Virgin Olive Oil',cat:'pantry',qty:500,unit:'ml',price:0,url:'https://naheed.pk',notes:''},
+    {name:'Knorr Chilli Garlic Sauce',cat:'pantry',qty:300,unit:'g',price:0,url:'https://naheed.pk',notes:''},
+    {name:'Sukri Dates',cat:'pantry',qty:400,unit:'g',price:0,url:'https://naheed.pk',notes:'Sweetener'},
+    {name:'Raw Honey',cat:'pantry',qty:250,unit:'g',price:0,url:'https://naheed.pk',notes:''},
+    {name:'Green Tea / Energise',cat:'drinks',qty:25,unit:'bags',price:0,url:'https://naheed.pk',notes:''},
+    {name:'Psyllium Husk / Ispaghol',cat:'drinks',qty:150,unit:'g',price:0,url:'https://metro-online.pk',notes:''},
+    {name:'Vitamin D3 10,000IU',cat:'drinks',qty:72,unit:'softgels',price:0,url:'https://naheed.pk',notes:"Nature's Bounty"},
+    {name:"Lion's Mane + Anti-Fatigue Combo",cat:'other',qty:1,unit:'pack',price:0,url:'https://houseofmushroom.pk',notes:''},
+    {name:"Calm & Clarity Bundle — Lion's Mane + Ashwagandha",cat:'other',qty:1,unit:'pack',price:0,url:'https://vitalisliving.pk',notes:''},
+  ];
+  items=seed.map((s,i)=>({...s,id:now+i,checked:false,ts:now+i}));
+  // Seed history WITH CORRECT CATEGORIES — this was the bug: previously defaulting to 'other'
+  hist=seed.map(s=>({
+    key:s.name.toLowerCase().trim(),name:s.name,count:1,
+    cat:s.cat,  // ← use actual category, not hardcoded 'other'
+    unit:s.unit,qty:s.qty,price:s.price,url:s.url,notes:s.notes,ts:Date.now()
+  }));
+  persist();
+}
+
+load();initDark();preload();render();bnTab('list');
+</script>
+</body>
+</html>
